@@ -1,0 +1,36 @@
+{
+  "name": "hang-up-on-me",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Practise hanging up on a phone scammer. The scammer is an AI character; you win by ending the call.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node --watch src/server.ts",
+    "setup": "node scripts/setup-twilio.ts",
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fastify/static": "^11.0.0",
+    "@fastify/websocket": "^11.3.8",
+    "fastify": "^5.12.10",
+    "twilio": "^6.4.1",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "optionalDependencies": {
+    "@rolldown/binding-win32-x64-msvc": "^1.5.1"
+  }
+}

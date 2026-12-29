@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hang Up On Me</title>
+<meta name="description" content="Practise hanging up on a phone scammer. The scammer is an AI character, and you win by ending the call.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23d8201a'/%3E%3Cpath d='M5 19c0-8 22-8 22 0l-1 3-6-1v-4h-8v4l-6 1z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="setup" aria-labelledby="title">
+    <h1 id="title">Hang up on me</h1>
+    <p class="lead">A scammer is going to call you. It's an AI, and it's good at this. You win by ending the call.</p>
+    <form id="form">
+      <fieldset>
+        <legend>Who should call?</legend>
+        <label><input type="radio" name="scenario" value="surprise" id="s-surprise" checked><span><b>Surprise me</b>You won't get a warning in real life either</span></label>
+        <label><input type="radio" name="scenario" value="bank" id="s-bank"><span><b>The bank fraud desk</b>Someone is emptying your account</span></label>
+        <label><input type="radio" name="scenario" value="grandchild" id="s-grandchild"><span><b>Family in trouble</b>"It's me. Please don't be angry."</span></label>
+        <label><input type="radio" name="scenario" value="parcel" id="s-parcel"><span><b>The parcel and the fine</b>Pay today or go to court</span></label>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="coach"><span>Show me the tricks while they happen</span></label>
+      <button type="submit" id="start" class="primary">Take the call</button>
+    </form>
+    <p class="small" id="record"></p>
+    <p class="small">Never say a real password, card number or code. Your browser turns speech into text, and Chrome uses Google's speech service to do it. Headphones work best.</p>
+  </section>
+
+  <section id="live" hidden aria-label="Call transcript">
+    <div id="coachbox" hidden>
+      <h2>Pressure on you</h2>
+      <div class="meter" id="meter" role="meter" aria-label="Pressure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <ul id="tactics"></ul>
+      <p class="small" id="speed"></p>
+    </div>
+    <h2>What was said</h2>
+    <ol id="log"></ol>
+  </section>
+
+  <section id="result" hidden aria-labelledby="r-title" tabindex="-1">
+    <h2 id="r-title"></h2>
+    <div class="figures" id="r-figures"></div>
+    <h3>What they tried</h3>
+    <ol id="r-moments"></ol>
+    <h3>Next time, say</h3>
+    <p class="say" id="r-next"></p>
+    <div id="r-soft" hidden><h3>Your soft spot</h3><p id="r-soft-text"></p></div>
+    <details id="r-replaybox"><summary>Read the call again, with the tricks marked</summary><ol id="r-replay"></ol></details>
+    <button type="button" id="again" class="primary">Take another call</button>
+  </section>
+
+  <section class="phone" aria-label="Phone">
+    <div class="screen">
+      <p id="status" role="status">Ready</p>
+      <p id="name">Your phone</p>
+      <p id="clock">0:00</p>
+      <p id="caption"></p>
+      <div class="keys" id="keys">
+        <button type="button" data-digit="1" disabled><b>1</b>Call me back</button>
+        <button type="button" data-digit="2" disabled><b>2</b>No callback</button>
+        <button type="button" data-digit="#" disabled><b>#</b>Stop game</button>
+      </div>
+      <form id="typed">
+        <input id="text" autocomplete="off" maxlength="400" placeholder="Speak, or type here" aria-label="Type what you want to say" disabled>
+        <button type="submit" id="send" disabled>Say</button>
+      </form>
+      <div class="ends">
+        <button type="button" id="accept" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 19c0-8 22-8 22 0l-1 3-6-1v-4h-8v4l-6 1z"/></svg>Answer</button>
+        <button type="button" id="hangup" disabled><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 19c0-8 22-8 22 0l-1 3-6-1v-4h-8v4l-6 1z"/></svg><span>Hang up</span></button>
+      </div>
+      <p id="mic"></p>
+    </div>
+  </section>
+</main>
+<div id="toast" role="alert" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
